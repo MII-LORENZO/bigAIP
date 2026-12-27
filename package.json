@@ -1,0 +1,28 @@
+{
+  "name": "bigaip",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mappa interattiva degli AIP di tutto il mondo",
+  "homepage": "https://mii-lorenzo.github.io/bigAIP/",
+  "repository": "github:MII-LORENZO/bigAIP",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "compila": "node compila.mjs",
+    "anteprima": "node compila.mjs && node prove/servi.mjs dist/sito",
+    "prove": "node prove/mappa.mjs && node compila.mjs --prova && node prove/pagina.mjs",
+    "elenco": "node dati/elenco.mjs",
+    "mappa": "node mappa/rifai.mjs"
+  },
+  "dependencies": {
+    "@fontsource/b612": "6.0.0",
+    "esbuild": "0.28.2",
+    "topojson-client": "3.1.0"
+  },
+  "devDependencies": {
+    "mapshaper": "0.6.121",
+    "playwright": "1.63.0"
+  }
+}

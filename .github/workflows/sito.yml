@@ -1,0 +1,38 @@
+# Costruisce la mappa e la pubblica su GitHub Pages quando cambia il ramo main.
+# Finché Pages è spento (Settings → Pages → Source: GitHub Actions) il lavoro viene saltato.
+name: Sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sito
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.has_pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.sito.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - run: npm run compila
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/sito
+      - id: sito
+        uses: actions/deploy-pages@v5

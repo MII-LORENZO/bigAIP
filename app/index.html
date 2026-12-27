@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>bigAIP: gli AIP di tutto il mondo</title>
+<meta name="description" content="Mappa mondiale degli AIP, le pubblicazioni di informazioni aeronautiche, Paese per Paese.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+<canvas id="mappa" tabindex="0" role="application" aria-label="Mappa del mondo. Trascina per spostarla, usa i tasti più e meno per lo zoom. Lo stesso contenuto è nell’elenco dei Paesi."></canvas>
+
+<div id="cartiglio">
+  <header class="testata">
+    <h1>bigAIP <span id="versione"></span></h1>
+    <button id="apri-info" type="button">Informazioni</button>
+  </header>
+  <div class="ricerca">
+    <label for="cerca" class="nascosto">Cerca un Paese</label>
+    <input id="cerca" type="search" placeholder="Cerca un Paese" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="trovati" aria-autocomplete="list">
+    <div id="trovati" role="listbox" aria-label="Paesi trovati" hidden></div>
+  </div>
+  <div id="legenda" role="group" aria-label="Colori: premi per mostrare o nascondere"></div>
+  <button id="apri-elenco" type="button">Elenco dei Paesi</button>
+</div>
+
+<button id="info-telefono" type="button">Informazioni</button>
+<nav id="zone" aria-label="Vai a una zona"></nav>
+
+<div id="zoom">
+  <button type="button" data-zoom="1.7" aria-label="Ingrandisci">+</button>
+  <button type="button" data-zoom="0.5882" aria-label="Riduci">−</button>
+</div>
+
+<section id="elenco" aria-labelledby="titolo-elenco" hidden>
+  <header class="testata">
+    <h2 id="titolo-elenco" tabindex="-1">Elenco dei Paesi</h2>
+    <button id="chiudi-elenco" type="button">Chiudi</button>
+  </header>
+  <div id="strisce"></div>
+</section>
+
+<section id="scheda" aria-labelledby="nome-paese" hidden></section>
+
+<div id="fumetto" aria-hidden="true" hidden></div>
+<div id="avviso" role="alert" hidden></div>
+
+<dialog id="info" aria-labelledby="titolo-info">
+  <header class="testata">
+    <h2 id="titolo-info">Informazioni</h2>
+    <form method="dialog"><button>Chiudi</button></form>
+  </header>
+  <div class="testo">
+    <h3>Cosa mostra</h3>
+    <p>Ogni Paese porta al suo AIP, la pubblicazione ufficiale con regole dello spazio aereo, rotte e schede degli aeroporti. Il colore dice quanto è facile averlo gratis. Gli AIP a pagamento sono in rosso.</p>
+    <h3>Da dove vengono i dati</h3>
+    <p id="origine"></p>
+    <p>Elenchi usati: <a href="https://www.eurocontrol.int/articles/ais-online" target="_blank" rel="noopener noreferrer">EUROCONTROL</a> e <a href="https://erau.libguides.com/uas/electronic-aips-country" target="_blank" rel="noopener noreferrer">Embry-Riddle</a>. Se un link non funziona, cerca lì quello nuovo.</p>
+    <h3>Confini</h3>
+    <p>La mappa usa i confini di Natural Earth nella versione italiana e indica solo chi pubblica l’AIP: non prende posizione sui territori. In grigio ci sono le aree contese non assegnate e i territori senza aeroporti.</p>
+    <h3>Non serve per volare</h3>
+    <p>Qui trovi dove sono le pubblicazioni. Per un volo vero contano solo gli AIP in vigore e i NOTAM.</p>
+    <h3>Un link non funziona?</h3>
+    <p>Link, colori e note sono nel progetto <a href="https://github.com/MII-LORENZO/bigAIP" target="_blank" rel="noopener noreferrer">bigAIP su GitHub</a>, nel file <code>dati/dati.mjs</code>. Quando cambiano, questa pagina si aggiorna da sola.</p>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
