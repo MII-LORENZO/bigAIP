@@ -6,8 +6,8 @@ minuti.
 
 ## Modifiche su approvazione
 
-Il ramo `main` è protetto: nessuno può scriverci direttamente. Ogni modifica arriva come richiesta (*pull request*) e
-va online solo quando il proprietario del repository la approva.
+Solo il proprietario del repository può cambiare il sito. Chiunque altro può proporre una modifica con una richiesta
+(*pull request*), che va online solo se il proprietario la approva.
 
 1. Qualcuno propone una modifica.
 2. Il lavoro [Controlli](../.github/workflows/controlli.yml) costruisce il sito e lancia tutte le prove. L'esito
@@ -16,7 +16,17 @@ va online solo quando il proprietario del repository la approva.
 4. Se va bene preme *Merge pull request*: è questa l'approvazione. Altrimenti lascia un commento o la chiude.
 5. Dopo l'approvazione il sito si aggiorna da solo.
 
-La regola si trova in *Settings* → *Rules* → *Rulesets*.
+### Obbligare tutti a passare da una richiesta
+
+Di suo GitHub permette al proprietario di scrivere anche direttamente su `main`. Per far passare da una richiesta ogni
+modifica, comprese le sue e quelle degli strumenti che usa:
+
+1. Apri *Settings* → *Rules* → *Rulesets* → *New ruleset* → *New branch ruleset*.
+2. Scrivi un nome, per esempio `main`, e metti *Enforcement status* su **Active**.
+3. In *Target branches* premi *Add target* e scegli *Include default branch*.
+4. Spunta *Require a pull request before merging* e lascia a 0 le approvazioni richieste: GitHub non permette di
+   approvare le proprie richieste, ma le lascia unire al proprietario.
+5. Premi *Create*.
 
 ## Accendere GitHub Pages
 

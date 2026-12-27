@@ -44,7 +44,7 @@ c'è scritto anche perché non si trovano.
 ## Un link non funziona?
 
 Apri una [segnalazione](https://github.com/MII-LORENZO/bigAIP/issues/new) con il Paese e, se lo conosci,
-l'indirizzo giusto. Oppure [correggilo tu](docs/dati.md#correggere-un-link): la modifica va online dopo
+l'indirizzo giusto. Oppure [proponi tu la correzione](docs/dati.md#correggere-un-link): va online dopo
 l'approvazione.
 
 ## Limiti

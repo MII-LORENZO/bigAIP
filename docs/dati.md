@@ -29,7 +29,8 @@ Si fa dal sito di GitHub, anche dal telefono e senza installare niente.
    ```
 
 3. Cambia l'indirizzo. Se lo hai aperto e funziona, cambia anche `el` in `ok`.
-4. Premi *Commit changes*, poi *Propose changes* e infine *Create pull request*: nasce una richiesta di modifica.
+4. Premi *Commit changes*, poi *Propose changes* e infine *Create pull request*: nasce una richiesta di
+   modifica. Il proprietario del repository può anche salvare direttamente su `main`.
 5. Dopo l'approvazione il sito si aggiorna da solo, in pochi minuti.
 
 Prima della pubblicazione i dati vengono controllati: se manca una nota o un indirizzo è scritto male, il sito
