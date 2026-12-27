@@ -8,7 +8,7 @@ GitHub, che la ospita, registra gli indirizzi IP dei visitatori per motivi di si
 flowchart LR
   D["dati/dati.mjs<br>colori, link, note"] --> G["dati/genera.mjs<br>controlla e ordina"] --> A[aip.json]
   N["Natural Earth 5.1.2<br>confini"] --> M["mappa/rifai.mjs<br>pulisce e semplifica"] --> C["mappa-alta.json<br>mappa-bassa.json"]
-  J["app/app.js<br>app/stile.css"] --> P[pagina]
+  J["app/globo.js<br>app/app.js<br>app/stile.css"] --> P[pagina]
   A --> P
   C --> P
   P --> W["GitHub Pages"]
@@ -19,10 +19,10 @@ flowchart LR
 | File | Peso | A che cosa serve |
 |---|---:|---|
 | `index.html`, `stile.css`, `icona.svg` | 16 kB | La pagina |
-| `app.js` | 21 kB | Disegna la mappa e gestisce schede, ricerca ed elenco |
-| `aip.json` | 114 kB | I 238 Paesi con colori, link e note |
-| `mappa-bassa.json` | 131 kB | Confini semplificati e posizione dei nomi, per partire subito |
-| `mappa-alta.json` | 547 kB | Confini dettagliati, caricati dopo e usati quando si ingrandisce |
+| `app.js` | 23 kB | Disegna il globo e gestisce schede, ricerca ed elenco |
+| `aip.json` | 116 kB | I 238 Paesi con colori, link e note |
+| `mappa-bassa.json` | 133 kB | Confini semplificati e posizione dei nomi: servono per partire subito e mentre il globo gira |
+| `mappa-alta.json` | 570 kB | Confini dettagliati, caricati dopo e usati quando il globo è fermo o ingrandito |
 | `b612-*.woff2` | 34 kB | Il carattere, B612 |
 | `licenze.txt` | 5 kB | Le licenze dei componenti |
 
@@ -30,20 +30,25 @@ Compressi, come li manda il server, sono circa 300 kB in tutto.
 
 ## La pagina
 
-- **Disegno.** La mappa è disegnata su un `canvas`, così resta fluida anche sui telefoni lenti. Usa la proiezione di
-  Miller e si può scorrere all'infinito verso est e verso ovest.
+- **Il globo.** È disegnato su un `canvas` da [`app/globo.js`](../app/globo.js), senza librerie. Ogni punto dei confini è
+  un vettore sulla sfera e a ogni fotogramma viene proiettato sullo schermo come se lo si guardasse da molto lontano
+  (proiezione ortografica). Il nord resta sempre in alto.
+- **Fluidità.** Mentre il globo gira si usano i confini semplificati, appena si ferma quelli dettagliati. Nomi e
+  cerchietti si disegnano una volta sola e poi si riusano. Se il dispositivo fatica, durante il movimento cala anche la
+  nitidezza.
+- **L'anello.** Segna la longitudine come la scala di uno strumento: si legge in basso, in corrispondenza della tacca.
 - **Paesi piccoli.** Quando un Paese occupa meno di 9 pixel compare un cerchietto, che si può toccare come gli altri.
 - **Colori.** I quattro colori sono stati verificati anche per chi non li distingue bene. Il rosso ha in più un
   tratteggio, e lo stesso significato è sempre scritto a parole.
-- **Senza mappa.** L'elenco dei Paesi contiene tutto quello che c'è sulla mappa e si usa anche da tastiera o con un
+- **Senza globo.** L'elenco dei Paesi contiene tutto quello che c'è sul globo e si usa anche da tastiera o con un
   lettore di schermo.
-- **Meno movimento.** Se nel sistema sono ridotte le animazioni, gli spostamenti sono immediati.
+- **Meno movimento.** Se nel sistema sono ridotte le animazioni, il globo si sposta subito, senza girare.
 - **Il carattere.** B612 è nato per i display delle cabine di pilotaggio ed è incluso nel sito: non viene chiesto a
   servizi esterni.
 
 I link si aprono in una nuova scheda e non dicono al sito di destinazione da dove arrivi (`noreferrer`).
 
-## La mappa
+## I confini
 
 I confini partono da Natural Earth, scala 1:10 milioni, nella versione che riflette il punto di vista italiano. Gli
 script in [`mappa/`](../mappa) fanno questi passaggi:
@@ -57,7 +62,6 @@ script in [`mappa/`](../mappa) fanno questi passaggi:
 4. **`componi.py`** scrive i file finali.
 
 In grigio restano le aree che la versione italiana di Natural Earth non assegna, come le alture del Golan, Abyei e Bir
-Tawil, e i territori senza aeroporti civili, come le Terre australi francesi e la Georgia del Sud. L'Antartide non è
-disegnata.
+Tawil, i territori senza aeroporti civili, come le Terre australi francesi e la Georgia del Sud, e l'Antartide.
 
 La semplificazione toglie le isole più piccole: qualche isolotto, ingrandendo molto, non si vede.

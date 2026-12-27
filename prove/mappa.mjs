@@ -1,5 +1,5 @@
 // Controlla che punti noti cadano nel Paese giusto: capitali, enclave, territori lontani e aree contese.
-// Serve soprattutto dopo aver rifatto la mappa con mappa/rifai.sh.
+// Serve soprattutto dopo aver rifatto i confini con npm run mappa.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { feature } from 'topojson-client';
@@ -41,6 +41,7 @@ const PUNTI = {
   'Taiwan': [121, 23.7, 'TW'],
   // aree lasciate in grigio, o troppo piccole per comparire
   'Golan': [35.8, 33.05, '-'], 'Abyei': [28.4, 9.7, '-'], 'Bir Tawil': [33.7, 21.87, '-'], 'Kerguelen': [69.5, -49.3, '-'],
+  'Antartide': [80, -75, '-'], 'Polo Sud': [10, -89.5, '-'],
   'Spratly': [114.36, 10.38, 'mare'],
 };
 
@@ -51,4 +52,4 @@ const { paesi } = await import('../dati/dati.mjs');
 const senzaForma = Object.keys(paesi).filter((id) => !forme.some((f) => f.id === id));
 const senzaScheda = forme.map((f) => f.id).filter((id) => id !== '-' && !paesi[id]);
 assert.deepEqual({ senzaForma, senzaScheda }, { senzaForma: [], senzaScheda: [] });
-console.log(`ok  ${Object.keys(paesi).length} schede, ognuna con la sua forma sulla mappa`);
+console.log(`ok  ${Object.keys(paesi).length} schede, ognuna con la sua forma sul globo`);

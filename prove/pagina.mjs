@@ -17,7 +17,7 @@ const ok = (testo) => {
   console.log('ok  ' + testo);
 };
 
-/** Apre la pagina e aspetta la mappa dettagliata. Segna gli errori e ogni richiesta verso l'esterno. */
+/** Apre la pagina e aspetta che i confini dettagliati siano arrivati e il globo sia fermo. */
 async function apri(opzioni) {
   const pagina = await (await browser.newContext(opzioni)).newPage();
   pagina.on('console', (m) => m.type() === 'error' && errori.add(m.text()));
@@ -26,49 +26,58 @@ async function apri(opzioni) {
     if (!r.url().startsWith(SITO) && !r.url().startsWith('data:')) errori.add('richiesta esterna: ' + r.url());
   });
   await pagina.goto(SITO);
-  await pagina.waitForFunction(() => window.bigaipProva?.stato().alta);
+  await pagina.waitForFunction(() => window.bigaipProva?.globo()?.stato().alta);
+  await fermo(pagina);
   return pagina;
 }
+const fermo = (pagina) => pagina.waitForFunction(() => !window.bigaipProva.globo().stato().inMoto);
 
-/** Posizione sullo schermo del nome di un Paese, a destra del riquadro della legenda. */
-const dove = (pagina, id) =>
-  pagina.evaluate((id) => {
-    const { vista, punti } = window.bigaipProva;
-    const giro = 3600 * vista.k;
-    const telefono = matchMedia('(max-width: 820px)').matches;
-    const minimo = telefono ? 0 : document.querySelector('#cartiglio').getBoundingClientRect().right + 4;
-    let x = innerWidth / 2 + (punti[id].x - vista.x) * vista.k;
-    while (x < minimo) x += giro;
-    while (x > innerWidth) x -= giro;
-    return [x, innerHeight / 2 + (punti[id].y - vista.y) * vista.k];
-  }, id);
-
+/** Punto della finestra in cui si trova un Paese. Con `giro` prima ruota il globo e lo lascia lontano dal centro. */
+const dove = (pagina, id, giro) =>
+  pagina.evaluate(
+    async ([id, giro]) => {
+      const g = window.bigaipProva.globo();
+      if (giro) {
+        const { punti } = await (await fetch('mappa-bassa.json')).json();
+        Object.assign(g.vista, { lon: punti[id][0] + giro[0], lat: Math.max(-85, Math.min(85, punti[id][1] + giro[1])) });
+      }
+      const { x, y, z } = g.dove(id);
+      const q = document.querySelector('#mappa').getBoundingClientRect();
+      if (z <= 0) throw new Error(id + ' sta dietro al globo');
+      return [q.left + x, q.top + y];
+    },
+    [id, giro],
+  );
+const vista = (pagina) => pagina.evaluate(() => ({ ...window.bigaipProva.globo().vista }));
 const scheda = (pagina) => pagina.textContent('#nome-paese');
-const zona = (pagina, nome) => pagina.locator('#zone button', { hasText: new RegExp(`^${nome}$`) });
+const area = (pagina, nome) => pagina.locator('.area > button', { hasText: new RegExp(`^${nome}\\d`) });
 
 // ---------- Computer ----------
 let p = await apri({ viewport: { width: 1440, height: 900 } });
 
-const DA_CLICCARE = { BR: 'Brasile', LY: 'Libia', CN: 'Cina', AU: 'Australia', WS: 'Samoa', US: 'Stati Uniti', LS: 'Lesotho', RU: 'Russia' };
+const DA_CLICCARE = {
+  BR: 'Brasile', LY: 'Libia', CN: 'Cina', AU: 'Australia', WS: 'Samoa', US: 'Stati Uniti', LS: 'Lesotho', FJ: 'Figi', RU: 'Russia',
+};
 for (const [id, nome] of Object.entries(DA_CLICCARE)) {
   await p.keyboard.press('Escape');
-  await p.mouse.move(5, 895);
-  await p.mouse.click(...(await dove(p, id)));
+  await p.mouse.click(...(await dove(p, id, [-22, 14])));
   await p.waitForTimeout(340);
+  await fermo(p);
   assert.equal(await scheda(p), nome);
 }
-ok('clic sulla mappa: 8 Paesi, isole ed enclave comprese');
+ok('clic sul globo: 9 Paesi, anche lontano dal centro, isole ed enclave comprese');
 
-assert.match(await p.getAttribute('#scheda a', 'href'), /^http:\/\/www\.caica\.ru/);
-assert.equal(await p.getAttribute('#scheda a', 'target'), '_blank');
+assert.match(await p.getAttribute('#scheda .collegamenti a', 'href'), /^http:\/\/www\.caica\.ru/);
+assert.equal(await p.getAttribute('#scheda .collegamenti a', 'target'), '_blank');
 ok('la scheda porta al link giusto, in una nuova finestra');
 
 assert.equal(await p.evaluate(() => location.hash), '#RU');
 await p.keyboard.press('Escape');
 assert(await p.isHidden('#scheda'));
-ok('Esc chiude la scheda');
+assert(await p.isVisible('#indice'));
+ok('Esc chiude la scheda e riporta all’elenco');
 
-await p.mouse.move(...(await dove(p, 'MX')));
+await p.mouse.move(...(await dove(p, 'MX', [10, 5])));
 await p.waitForTimeout(80);
 assert.match(await p.textContent('#fumetto'), /Messico/);
 ok('passando sopra un Paese compare il nome');
@@ -76,9 +85,12 @@ ok('passando sopra un Paese compare il nome');
 await p.fill('#cerca', 'paro');
 assert.match(await p.textContent('#trovati'), /Bhutan/);
 await p.keyboard.press('Enter');
-await p.waitForTimeout(700);
+await p.waitForTimeout(60);
+await fermo(p);
 assert.equal(await scheda(p), 'Bhutan');
-ok('la ricerca di «paro» porta al Bhutan');
+const centro = await vista(p);
+assert(Math.hypot(centro.lon - 90.4, centro.lat - 27.4) < 1.5, 'il globo non è arrivato sul Bhutan');
+ok('la ricerca di «paro» porta al Bhutan e gira il globo fin lì');
 
 const RICERCHE = {
   'inghil': 'Regno Unito', 'curacao': 'Curaçao', 'usa': 'Stati Uniti', 'olanda': 'Paesi Bassi', 'fær': 'Isole Fær Øer',
@@ -87,45 +99,79 @@ const RICERCHE = {
 };
 for (const [testo, atteso] of Object.entries(RICERCHE)) {
   await p.fill('#cerca', testo);
-  assert.equal(await p.textContent('#trovati .striscia:first-child b'), atteso, testo);
+  assert.equal(await p.textContent('#trovati .voce-paese:first-child b'), atteso, testo);
 }
 ok('ricerca con accenti, sinonimi e apostrofi');
 
 await p.fill('#cerca', 'xyz');
 assert.match(await p.textContent('#trovati'), /Nessun Paese/);
 await p.fill('#cerca', '');
+await p.keyboard.press('Escape');
 ok('una ricerca senza risultati viene spiegata');
 
-const inElenco = p.locator('#strisce .striscia');
+const contaIndice = () => p.evaluate(() => [...document.querySelectorAll('.area > button span')].reduce((n, s) => n + +s.textContent, 0));
 const totale = await p.evaluate(async () => (await (await fetch('aip.json')).json()).paesi.length);
 const verdi = await p.evaluate(() => +document.querySelector('#legenda .verde .numero').textContent);
 await p.click('#legenda .verde');
-await p.click('#apri-elenco');
-assert.equal(await inElenco.count(), totale - verdi);
-await p.click('#chiudi-elenco');
-await p.click('#legenda .verde');
-await p.click('#apri-elenco');
-assert.equal(await inElenco.count(), totale);
-await p.click('#chiudi-elenco');
-ok(`la legenda filtra mappa ed elenco (${totale} schede)`);
+assert.equal(await contaIndice(), totale - verdi);
+for (const c of ['blu', 'arancione', 'rosso']) await p.click('#legenda .' + c);
+assert.match(await p.textContent('#aree'), /Tutti i colori sono nascosti/);
+for (const c of ['verde', 'blu', 'arancione', 'rosso']) await p.click('#legenda .' + c);
+assert.equal(await contaIndice(), totale);
+ok(`la legenda filtra globo ed elenco (${totale} schede)`);
 
-const zoom = () => p.evaluate(() => window.bigaipProva.stato().k);
-const prima = await zoom();
-await p.click('#zoom button:first-child');
-assert((await zoom()) > prima * 1.5);
-await p.mouse.move(800, 450);
-await p.mouse.wheel(0, -400);
-await p.waitForTimeout(60);
+const prima = (await vista(p)).r;
+await p.click('#zoom [data-zoom="1.8"]');
+await p.waitForTimeout(40);
+await fermo(p);
+assert((await vista(p)).r > prima * 1.7);
+await p.click('#tutto');
+await p.waitForTimeout(40);
+await fermo(p);
+assert(await p.isHidden('#tutto'));
+ok('i pulsanti ingrandiscono e riportano al globo intero');
+
+// la rotella ingrandisce attorno al mouse, il trascinamento porta con sé il punto afferrato
+const qui = await dove(p, 'TR', [-15, -8]);
+await p.mouse.move(...qui);
+for (let i = 0; i < 4; i++) await p.mouse.wheel(0, -200);
+await p.waitForTimeout(250);
+const dopo = await dove(p, 'TR');
+assert(Math.hypot(dopo[0] - qui[0], dopo[1] - qui[1]) < 3, 'con la rotella il punto sotto il mouse si è spostato');
+const presa = await dove(p, 'TR', [0, 0]);
+await p.mouse.move(...presa);
 await p.mouse.down();
-await p.mouse.move(500, 400, { steps: 6 });
+await p.mouse.move(presa[0] + 120, presa[1] + 60, { steps: 12 });
+await p.waitForTimeout(120);
 await p.mouse.up();
-ok('zoom con pulsanti e rotella, trascinamento');
+await fermo(p);
+const lasciata = await dove(p, 'TR');
+assert(Math.hypot(lasciata[0] - presa[0] - 120, lasciata[1] - presa[1] - 60) < 12, 'il globo non segue il mouse');
+assert(await p.isHidden('#scheda'), 'un trascinamento non deve aprire una scheda');
+ok('rotella e trascinamento seguono il punto sotto il mouse');
 
-for (const z of ['Mondo', 'Europa', 'Medio Oriente', 'Asia', 'Africa', 'Nord e Centro America', 'Sud America', 'Oceania']) {
-  await zona(p, z).click();
-  await p.waitForTimeout(620);
+await p.focus('#mappa');
+const lon = (await vista(p)).lon;
+await p.keyboard.press('ArrowRight');
+await p.waitForTimeout(40);
+assert((await vista(p)).lon > lon);
+ok('il globo gira anche con le frecce');
+
+const AREE = {
+  'Europa': [16, 52], 'Medio Oriente': [46, 27], 'Asia': [92, 32], 'Africa': [18, 2], 'Nord e Centro America': [-95, 42],
+  'Sud America': [-60, -20], 'Oceania': [155, -18],
+};
+let righe = 0;
+for (const [nome, [a, b]] of Object.entries(AREE)) {
+  await area(p, nome).click();
+  await p.waitForTimeout(40);
+  await fermo(p);
+  const v = await vista(p);
+  assert(Math.hypot(v.lon - a, v.lat - b) < 0.5, nome);
+  righe += await p.locator('.area li').count();
 }
-ok('le 8 zone si aprono');
+assert.equal(righe, totale);
+ok('le 7 aree si aprono, girano il globo e contengono tutte le schede');
 
 const incomplete = await p.evaluate(async () => {
   const { paesi } = await (await fetch('aip.json')).json();
@@ -144,47 +190,72 @@ const incomplete = await p.evaluate(async () => {
 assert.deepEqual(incomplete, []);
 ok('tutte le schede sono complete: note per blu, arancioni e rossi, motivo per i rossi');
 
+// ---------- Ogni Paese si trova nel punto giusto ----------
+p = await apri({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+const sbagliati = await p.evaluate(async () => {
+  const g = window.bigaipProva.globo();
+  const { punti } = await (await fetch('mappa-bassa.json')).json();
+  const male = [];
+  for (const id in punti) {
+    const [lon, lat] = punti[id];
+    for (const [dx, dy, k] of [[-30, 20, 1], [8, -5, 6]]) {
+      Object.assign(g.vista, { lon: lon + dx, lat: Math.max(-85, Math.min(85, lat + dy)), r: g.intero() * k });
+      const { x, y } = g.dove(id);
+      const trovato = g.trova(x, y, true);
+      if (trovato !== id) male.push(`${id} (${trovato}) a ${k}×`);
+    }
+  }
+  return male;
+});
+// da lontano alcune isole e microstati stanno a pochi pixel dal vicino: lì vince il puntino più vicino
+assert.deepEqual(sbagliati.filter((t) => t.endsWith('6×')), []);
+assert(sbagliati.length <= 6, 'da lontano: ' + sbagliati.join(', '));
+ok('ogni Paese risponde nel punto in cui è disegnato');
+
 // ---------- Telefono ----------
 p = await apri({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
 assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 390);
 ok('telefono: niente scorrimento laterale');
 
 await p.evaluate(() => (location.hash = 'TO'));
-await p.waitForTimeout(800);
+await p.waitForTimeout(60);
+await fermo(p);
 assert.equal(await scheda(p), 'Tonga');
-assert((await p.locator('#scheda .capo button').boundingBox()).height >= 44);
-await p.tap('#scheda .capo button');
+await p.tap('#scheda .indietro');
 assert(await p.isHidden('#scheda'));
 ok('telefono: la scheda si apre e si chiude');
 
-await zona(p, 'Africa').evaluate((b) => b.click());
-await p.waitForTimeout(700);
+await area(p, 'Africa').tap();
+await p.waitForTimeout(60);
+await fermo(p);
 await p.touchscreen.tap(...(await dove(p, 'DZ')));
 await p.waitForTimeout(400);
 assert.equal(await scheda(p), 'Algeria');
-ok('telefono: tocco sulla mappa');
+ok('telefono: tocco sul globo');
 
-/** Paesi che, una volta scelti, restano nascosti dalla scheda o fuori dallo schermo. */
+await p.tap('#scheda .indietro');
+const piccoli = await p.evaluate(() =>
+  [...document.querySelectorAll('button, input, a')]
+    .filter((n) => n.offsetParent && !n.closest('dialog') && n.getBoundingClientRect().height < 44)
+    .map((n) => n.textContent || n.id),
+);
+assert.deepEqual(piccoli, []);
+ok('telefono: ogni pulsante è alto almeno 44 pixel');
+
+/** Paesi che, una volta scelti, restano fuori dal globo visibile o coperti dal pannello. */
 const nascosti = (pagina) =>
   pagina.evaluate(async () => {
-    const { vista, punti } = window.bigaipProva;
+    const g = window.bigaipProva.globo();
     const { paesi } = await (await fetch('aip.json')).json();
-    const piccolo = matchMedia('(max-width: 820px), (max-height: 500px)').matches;
     const male = [];
     for (const { id, nome } of paesi) {
       location.hash = id;
-      await new Promise((fatto) => setTimeout(fatto, 25));
-      const barra = document.querySelector('#cartiglio').getBoundingClientRect();
-      const scheda = document.querySelector('#scheda').getBoundingClientRect();
-      const sotto = scheda.width > innerWidth * 0.7;
-      const sinistra = piccolo ? 0 : barra.right;
-      const destra = sotto ? innerWidth : scheda.left;
-      const giro = 3600 * vista.k;
-      const y = innerHeight / 2 + (punti[id].y - vista.y) * vista.k;
-      let x = innerWidth / 2 + (punti[id].x - vista.x) * vista.k;
-      while (x > sinistra) x -= giro;
-      const visibile = x + giro <= destra && y >= (piccolo ? barra.bottom : 0) && y <= (sotto ? scheda.top : innerHeight);
-      if (!visibile) male.push(nome);
+      await new Promise((fatto) => setTimeout(fatto, 20));
+      const q = document.querySelector('#mappa').getBoundingClientRect();
+      const s = document.querySelector('#scheda').getBoundingClientRect();
+      const { x, y, z } = g.dove(id);
+      const libera = s.right <= q.left + 1 || s.top >= q.bottom - 1;
+      if (z <= 0 || x < 0 || y < 0 || x > q.width || y > q.height || !libera) male.push(nome);
     }
     return male;
   });
@@ -193,6 +264,7 @@ const SCHERMI = {
   'telefono 390×844': { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
   'telefono 360×640': { viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true },
   'telefono in orizzontale': { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true },
+  'tablet 820×1180': { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true },
   'tablet 1024×768': { viewport: { width: 1024, height: 768 } },
   'computer 1440×900': { viewport: { width: 1440, height: 900 } },
 };

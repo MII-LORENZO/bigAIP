@@ -1,13 +1,13 @@
 # Tutti i Paesi
 
-I 238 Paesi e territori della mappa, con chi pubblica l’AIP, i link ufficiali e le note. Dati del 27 dicembre 2026.
+I 238 Paesi e territori del mappamondo, con chi pubblica l’AIP, i link ufficiali e le note. Dati del 27 dicembre 2026.
 
 | | Significato | Quanti |
 |---|---|---:|
-| 🟢 | Pubblico, senza registrazione | 163 |
-| 🔵 | Pubblico e gratuito, con registrazione | 13 |
-| 🟠 | In teoria gratuito, ma difficile da reperire | 40 |
-| 🔴 | Difficile o impossibile da reperire | 22 |
+| 🟢 | Pubblico, senza registrazione | 165 |
+| 🔵 | Pubblico e gratuito, con registrazione | 14 |
+| 🟠 | In teoria gratuito, ma difficile da reperire | 33 |
+| 🔴 | Difficile o impossibile da reperire | 26 |
 
 La colonna **Sito** dice com’è andato il controllo: *aperto* se il sito è stato aperto davvero, *da provare* se il
 link viene dagli elenchi di EUROCONTROL ed Embry-Riddle, *non risponde* se il sito non si apriva o bloccava l’accesso.
@@ -39,14 +39,14 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Germania | DFS | [AIP Germania (BasicAIP)](https://aip.dfs.de/basicAIP/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟢 | Gibilterra | Governo di Gibilterra | [AIP Gibilterra](https://www.gibraltar.gov.gi/civil-aviation/gibraltar-aeronautical-information-publication) | da provare |
 | 🟢 | Grecia | HASP | [AIP Grecia](https://aisgr.hasp.gov.gr/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | aperto |
-| 🟢 | Guernsey | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | da provare |
+| 🟢 | Guernsey | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | aperto |
 | 🟢 | Irlanda | AirNav Ireland | [AIP Irlanda](https://www.airnav.ie/air-traffic-management/aeronautical-information-management)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟢 | Islanda | Isavia ANS | [AIP Islanda](https://www.avians.is/en/c-preflight-information)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
-| 🟢 | Isola di Man | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | da provare |
+| 🟢 | Isola di Man | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | aperto |
 | 🟢 | Isole Åland | Fintraffic ANS | [AIP Finlandia](https://www.ais.fi/) | da provare |
 | 🟢 | Isole Fær Øer | Naviair | [AIP Danimarca, Fær Øer e Groenlandia](https://aim.naviair.dk/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🔵 | Italia | ENAV | [AIP Italia, dal sito ENAV](https://www.enav.it/)<br>[Crea l’account ENAV](https://www.enav.it/en/node/118)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
-| 🟢 | Jersey | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | da provare |
+| 🟢 | Jersey | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/) | aperto |
 | 🟢 | Kosovo | ASHNA | [Pagina AIS del Kosovo](https://www.ashna-ks.org/en/services/ais/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟢 | Lettonia | LGS | [AIP Lettonia](https://ais.lgs.lv/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🔵 | Liechtenstein | skyguide | [EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/)<br>[skybriefing (skyguide)](https://www.skybriefing.com/) | aperto |
@@ -61,7 +61,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Paesi Bassi | LVNL | [AIP Paesi Bassi](https://www.lvnl.nl/diensten/aip)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟢 | Polonia | PANSA | [AIP Polonia](https://www.ais.pansa.pl/en/publications/ais-products/) | da provare |
 | 🟢 | Portogallo | NAV Portugal | [AIP Portogallo](https://ais.nav.pt/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
-| 🟢 | Regno Unito | NATS | [AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/)<br>[AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
+| 🟢 | Regno Unito | NATS | [AIP Regno Unito](https://nats-uk.ead-it.com/cms-nats/opencms/en/Publications/AIP/)<br>[AIS del Regno Unito (NATS)](https://www.nats.aero/do-it-online/ais/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | aperto |
 | 🟢 | Romania | ROMATSA | [AIP Romania](https://www.aisro.ro/)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟠 | Russia | CAICA | [Pubblicazioni ufficiali (caica.ru)](http://www.caica.ru/ANI_Official/?lang=en)<br>[Elenco prodotti (caica.ru)](https://www.caica.ru/products/?lang=en) | non risponde |
 | 🔵 | San Marino | ENAV | [AIP Italia, dal sito ENAV](https://www.enav.it/)<br>[Crea l’account ENAV](https://www.enav.it/en/node/118)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
@@ -91,12 +91,13 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 - 🟢 **Bielorussia.** La consultazione online è libera. Serve un account solo per scaricare tutto in un file zip.
 - 🟢 **Francia.** Lo stesso sito pubblica anche gli AIP dei territori francesi d’oltremare.
 - 🟢 **Grecia.** Prima di entrare il sito chiede solo di spuntare «Non sono un robot». Non serve un account.
-- 🟢 **Guernsey, Isola di Man, Jersey.** È compresa nell’AIP del Regno Unito.
+- 🟢 **Guernsey, Isola di Man, Jersey.** È nell’AIP del Regno Unito. In cima alla pagina c’è un modulo di accesso, ma per l’AIP non serve: scorri fino a «AIRAC» e scegli «Online Version» o il PDF. L’account, gratuito, serve per i bollettini con i NOTAM.
 - 🟢 **Isole Åland.** Le Åland sono nell’AIP della Finlandia.
 - 🟢 **Isole Fær Øer.** È pubblicato da Naviair, il servizio danese.
 - 🟢 **Monaco.** Monaco ha solo un eliporto e non ha un AIP proprio: usa quello della Francia.
 - 🟢 **Montenegro, Serbia.** Serbia e Montenegro hanno un AIP unico.
 - 🟢 **Portogallo.** Comprende Azzorre e Madeira.
+- 🟢 **Regno Unito.** In cima alla pagina c’è un modulo di accesso, ma per l’AIP non serve: scorri fino a «AIRAC» e scegli «Online Version» o il PDF. L’account, gratuito, serve per i bollettini con i NOTAM.
 - 🟢 **Spagna.** Comprende Baleari e Canarie.
 
 ## Medio Oriente
@@ -123,7 +124,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 - 🔴 **Palestina.** Non esiste un AIP palestinese. L’aeroporto di Gaza è stato distrutto nei primi anni 2000 e quello di Gerusalemme-Qalandia è chiuso; lo spazio aereo è controllato da Israele. **Come fare:** Per lo spazio aereo guarda l’AIP di Israele, che copre la FIR Tel Aviv. Sugli scali palestinesi non ci sono dati pubblicati.
 - 🔴 **Yemen.** Il Paese è in guerra dal 2014 e il controllo del territorio è diviso. Gli elenchi internazionali rimandano solo al sito dell’autorità, che al controllo era irraggiungibile. **Come fare:** Riprova il sito ogni tanto e cerca la sezione AIS. Altrimenti restano solo le raccolte commerciali, come Jeppesen, a pagamento.
 - 🟠 **Iran.** L’AIP sarebbe pubblico sul portale AIS di Iran Airports, ma al controllo il sito non rispondeva dall’estero. Riprova in giorni e orari diversi. Nel 2026 il Paese è stato colpito da una guerra, ora in tregua: la FIR Teheran ha riaperto ai sorvoli a ottobre e l’EASA mantiene un avviso di zona di conflitto.
-- 🟠 **Iraq.** Le pubblicazioni sono sul sito del servizio di navigazione aerea, che però respinge molte connessioni: al controllo dava errore 403. Prova dal tuo browser; se è bloccato, chiedi il PDF all’aviazione civile irachena.
+- 🟠 **Iraq.** Le pubblicazioni sono sul sito del servizio di navigazione aerea, che però respinge molte connessioni: al controllo dava errore 403. Prova dal tuo browser; se è bloccato, chiedi il PDF all’aviazione civile irachena. A novembre 2026 l’EASA raccomanda di non volare nello spazio aereo iracheno, a nessuna quota.
 - 🟠 **Libano.** La pagina ufficiale chiede una password e non offre l’iscrizione: va richiesta all’aviazione civile di Beirut. Alcuni elenchi indicano anche olba.aero, che prima di aprirsi fa una verifica del browser.
 - 🔵 **Emirati Arabi Uniti.** Serve un account gratuito: come crearlo è spiegato nel link «How to Register For UAE AIP» della pagina. Poi accedi e usa View o Download.
 - 🔵 **Qatar.** Sulla pagina ufficiale premi «View eAIP». Alcuni elenchi segnalano che serve un account gratuito, ma la pagina lo chiede solo per i bollettini pre-volo: prova prima senza.
@@ -136,7 +137,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Afghanistan | ACAA | [AIP Afghanistan](https://www.afgais.com/) | aperto |
 | 🟢 | Bangladesh | CAAB | [AIP Bangladesh](https://www.caab.gov.bd/aip/) | da provare |
 | 🟢 | Bhutan | Department of Air Transport | [eAIP Bhutan](https://www.doat.gov.bt/aip/)<br>[Paro (VQPR), emendamento AIRAC 01/2025](https://www.doat.gov.bt/wp-content/uploads/2025/07/AIRAC-AIP-AMDT-01_2025.pdf) | aperto |
-| 🟠 | Brunei | DCA Brunei | [Pagina AIP del Brunei](https://www.dca.gov.bn/aip-page/) | da provare |
+| 🟢 | Brunei | DCA Brunei | [eAIP Brunei](https://www.dca.gov.bn/eaip/)<br>[Supplementi, circolari e NOTAM](https://www.dca.gov.bn/aip-page/) | aperto |
 | 🟢 | Cambogia | CATS | [eAIP Cambogia](https://aim.cats.com.kh/eaip.html) | da provare |
 | 🔵 | Cina | CAAC | [eAIP Cina](https://www.eaipchina.cn/) | non risponde |
 | 🔴 | Corea del Nord | GACA | nessuno |  |
@@ -148,7 +149,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟠 | Indonesia | AirNav Indonesia | [AIS Center AirNav](https://pia.airnavindonesia.co.id/)<br>[iWish, portale AIM del ministero](https://iwish.dephub.go.id/) | aperto |
 | 🟢 | Kazakistan | Kazaeronavigatsia | [eAIP Kazakistan](http://www.ans.kz/en/ais/eaip)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
 | 🟢 | Kirghizistan | Kyrgyzaeronavigatsia | [AIS Kirghizistan](https://ansp.kg/aeronautical-information-service)<br>[EAD Basic](https://www.ead.eurocontrol.int/cms-eadbasic/opencms/en/login/ead-basic/) | da provare |
-| 🟠 | Laos | DCA Laos | [Aviazione civile del Laos](https://www.dcal.gov.la/en) | da provare |
+| 🟠 | Laos | DCA Laos | [Servizi di navigazione aerea del Laos](https://www.dcal.gov.la/en/ans) | aperto |
 | 🟢 | Macao | AACM | [AIP Macao](https://www.aacm.gov.mo/en/industry-page/DataCompilation/AIP) | da provare |
 | 🟢 | Malaysia | CAAM | [eAIP Malaysia](https://aip.caam.gov.my/aip/eAIP/history-en-MS.html) | da provare |
 | 🟢 | Maldive | MNATS | [AIP Maldive](https://mnats.aero/)<br>[Pagina AIP di MACL](https://www.macl.aero/corporate/services/operational/ans/aip) | da provare |
@@ -169,15 +170,15 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 ### Note: Asia
 
 - 🔴 **Corea del Nord.** L’AIP esiste (la quinta edizione è del giugno 2024) ma non è su Internet: EUROCONTROL riporta solo un contatto, senza sito. Arriva a pochi soggetti che lo ricevono direttamente, come l’editore di carte Jeppesen. **Come fare:** In pratica si trova solo nelle raccolte commerciali, a pagamento. Per lo spazio aereo vicino guarda gli AIP di Corea del Sud, Giappone, Russia e Cina.
-- 🟠 **Brunei.** La pagina AIP esiste, ma secondo alcuni elenchi il documento non è ancora stato caricato. Se la trovi vuota, chiedi il PDF all’aviazione civile del Brunei.
 - 🟠 **Indonesia.** Il portale chiede di accedere prima di mostrare l’AIP e non dice se l’iscrizione è aperta a tutti. Prova «Sign in» e poi iWish; se non va, chiedi un account ad AirNav.
-- 🟠 **Laos.** Gli elenchi internazionali portano solo alla home dell’autorità e alcuni segnalano il link all’AIP come non funzionante. Cerca la voce AIS nel sito o chiedi il PDF via email.
+- 🟠 **Laos.** Il sito si apre, ma la sezione sullo spazio aereo è ancora vuota e l’AIP non c’è. Chiedilo scrivendo a info@dcal.gov.la.
 - 🟠 **Tagikistan, Turkmenistan.** Lo pubblica in chiaro lo stesso centro di Mosca che cura l’AIP russo. Il sito rifiuta i controlli automatici, quindi va provato a mano: se dall’Italia non si apre, scrivi a office@caica.ru.
 - 🔵 **Cina.** Crea un account gratuito su eaipchina.cn e accedi. Dall’estero il sito a volte non risponde: riprova più tardi. La parte pubblica copre soprattutto gli aeroporti aperti ai voli internazionali. Esiste anche un AIP nazionale (NAIP), riservato, che non si può avere.
 - 🔵 **Filippine.** Crea un account gratuito sul portale AIS della CAAP. In alternativa EUROCONTROL lo indica anche nella libreria AIP di EAD Basic, gratuita con registrazione.
 - 🔵 **Giappone.** Crea un account gratuito sul portale SWIM, poi apri il servizio di consultazione AIP (AIP閲覧サービス). È quasi tutto in giapponese: aiutati con la traduzione del browser. Il vecchio sito AIS JAPAN è stato chiuso.
 - 🟢 **Afghanistan.** Aggiornato: l’edizione 103 entra in vigore il 21 gennaio 2027. Sulla stessa pagina c’è il piano di emergenza per lo spazio aereo di Kabul.
 - 🟢 **Bhutan.** Paro è VQPR, nella sezione AD 2.1. La scheda di base può essere più vecchia: leggi anche gli emendamenti, elencati sotto nella stessa pagina.
+- 🟢 **Brunei.** L’eAIP si apre senza account. L’edizione vista al controllo vale dal 20 giugno 2026.
 - 🟢 **Myanmar.** Il Paese è in guerra civile: controlla la data dell’edizione prima di fidarti dei dati.
 
 ## Africa
@@ -187,11 +188,11 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Algeria | ENNA | [AIP Algeria](https://www.sia-enna.dz/) | da provare |
 | 🟠 | Angola | ANAC | [Aviazione civile dell’Angola](https://anac.ao/en/) | da provare |
 | 🟢 | Benin | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🟠 | Botswana | CAAB | [AIM Botswana](https://www.caab.co.bw/aeronautical-information-management/) | da provare |
+| 🔴 | Botswana | CAAB | [AIM Botswana](https://www.caab.co.bw/aeronautical-information-management/) | aperto |
 | 🟢 | Burkina Faso | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🟠 | Burundi | AACB | [AIM Burundi](https://aacb.gov.bi/fr/sb7/) | da provare |
+| 🟠 | Burundi | AACB | [AIM Burundi](https://aacb.gov.bi/fr/sb7/) | aperto |
 | 🟢 | Camerun | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🟠 | Capo Verde | ASA | [AIS Capo Verde](https://www.asa.cv/web/guest/ais-home) | aperto |
+| 🟢 | Capo Verde | ASA | [eAIP Capo Verde](https://eaip.asa.cv/)<br>[Supplementi, circolari e NOTAM](https://www.asa.cv/web/guest/ais-home) | aperto |
 | 🟢 | Ciad | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🟢 | Comore | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🟢 | Congo | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
@@ -199,15 +200,15 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟠 | Egitto | NANSC | [Pubblicazioni AIS di NANSC](https://www.nansceg.net/ais.html)<br>[Aviazione civile egiziana](https://www.civilaviation.gov.eg/ecaa/11) | aperto |
 | 🔴 | Eritrea | Aviazione civile eritrea | nessuno |  |
 | 🟠 | Eswatini | ESWACAA | [Aviazione civile di eSwatini](https://www.eswacaa.co.sz/) | da provare |
-| 🟠 | Etiopia | ECAA | [AIS Etiopia](https://www.ecaa.gov.et/aeronautical-information-management-directorate/) | da provare |
+| 🔴 | Etiopia | ECAA | [AIS Etiopia, con i prezzi](https://ecaa.gov.et/services/aeronautical-info) | aperto |
 | 🟢 | Gabon | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🔴 | Gambia | GCAA | [Aviazione civile del Gambia](https://gcaa.aero/) | non risponde |
+| 🔴 | Gambia | GCAA | [Aviazione civile del Gambia](https://gcaa.aero/)<br>[eAIP Gambia](https://eaip.gcaa.aero/eaip-gambia/html/historic/history.html) | non risponde |
 | 🟠 | Ghana | GCAA | [AIS Ghana](http://www.gcaa.com.gh/notam/) | da provare |
 | 🟠 | Gibuti | Aviazione civile di Gibuti | [AIP Gibuti](https://djibaviationcivile.com/aip?id=61a3bf992a5e4d2a901c8f40) | non risponde |
 | 🟢 | Guinea | Roberts FIR | [AIP Roberts FIR](https://www.robertsfir.org/aip.html) | da provare |
 | 🟢 | Guinea Equatoriale | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🟢 | Guinea-Bissau | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🟠 | Kenya | KCAA | [eAIP Kenya](https://eaip.kcaa.or.ke/) | aperto |
+| 🔴 | Kenya | KCAA | [Prezzi dell’AIP Kenya](https://eaip.kcaa.or.ke/Home/Purchase%20text.html)<br>[Portale AIM Kenya](https://eaip.kcaa.or.ke/) | aperto |
 | 🟠 | Lesotho | DCA Lesotho | [Aviazione civile del Lesotho](http://www.civilair.org.ls/) | da provare |
 | 🟢 | Liberia | Roberts FIR | [AIP Roberts FIR](https://www.robertsfir.org/aip.html) | da provare |
 | 🔴 | Libia | LYCAA | [Aviazione civile libica](https://caa.gov.ly/ais/) | aperto |
@@ -218,7 +219,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Mauritania | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🟢 | Mauritius | DCA Mauritius | [eAIP Mauritius](https://civil-aviation.govmu.org/eAIP/eAIPMauritius/index.html) | da provare |
 | 🟢 | Mayotte | SIA (DGAC) | [AIP RUN, sul sito SIA](https://www.sia.aviation-civile.gouv.fr/) | da provare |
-| 🟠 | Mozambico | IACM | [AIS Mozambico](https://www.iacm.gov.mz/) | da provare |
+| 🟠 | Mozambico | IACM | [Aviazione civile del Mozambico](https://www.iacm.gov.mz/) | aperto |
 | 🟢 | Namibia | NCAA | [Pubblicazioni AIM della Namibia](https://ncaa.com.na/aimpub.php?pagetitle=AIMpub&cat=AIP%20Supplement) | da provare |
 | 🟢 | Niger | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🔴 | Nigeria | NAMA | [Acquisto dei prodotti AIS](https://nama.gov.ng/purchasing-ais-products/) | da provare |
@@ -230,7 +231,7 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Sant’Elena e Ascensione | ATNS | [AIM di Sant’Elena (ATNS)](https://atns.com/products-services/aim/aeronautical-information-managementst-helena-airport/7448/) | da provare |
 | 🟠 | São Tomé e Príncipe | ENASA | [ENASA](https://enasa.st/) | da provare |
 | 🟢 | Senegal | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
-| 🟠 | Seychelles | SCAA | [Aviazione civile delle Seychelles](https://www.scaa.sc/) | da provare |
+| 🔴 | Seychelles | SCAA | [Pagina AIP delle Seychelles](https://www.scaa.sc/index.php/service-providers/aviation-services/e-ais/aip) | aperto |
 | 🟢 | Sierra Leone | Roberts FIR | [AIP Roberts FIR](https://www.robertsfir.org/aip.html) | da provare |
 | 🟢 | Somalia | SCAA | [eAIP Somalia](https://aip.scaa.gov.so/index-en-GB.html) | aperto |
 | 🟢 | Sud Sudan | SSCAA | [AIP Sud Sudan](https://sscaa.gov.ss/publications/aip/) | aperto |
@@ -240,34 +241,34 @@ Vai a: [Europa](#europa), [Medio Oriente](#medio-oriente), [Asia](#asia), [Afric
 | 🟢 | Togo | ASECNA | [eAIP ASECNA](https://aim.asecna.aero/html/index-fr-FR.html) | aperto |
 | 🟢 | Tunisia | OACA | [AIP Tunisia](https://www.oaca.nat.tn/fr/web/sia/publications) | da provare |
 | 🔴 | Uganda | UCAA | [AIM Uganda](https://aim.caa.co.ug/) | aperto |
-| 🟠 | Zambia | ZACL | [AIS Zambia](https://www.zacl.co.zm/corporate/air-navigation/aeronautical-information-services) | da provare |
+| 🔵 | Zambia | ZACL | [Pubblicazioni AIP Zambia](https://www.aim.zacl.co.zm/aip-publications)<br>[Sito AIM Zambia](https://www.aim.zacl.co.zm/) | aperto |
 | 🟢 | Zimbabwe | CAAZ | [AIP Zimbabwe](https://www.caaz.co.zw/aip/) | da provare |
 
 ### Note: Africa
 
+- 🔴 **Botswana.** L’AIP esiste solo su carta, a fogli mobili: lo dice la pagina ufficiale. **Come fare:** Chiedilo alla sede AIS di Gaborone scrivendo ad aishq@caab.co.bw.
 - 🔴 **Eritrea.** Non risulta nessun sito con l’AIP: EUROCONTROL riporta solo un contatto e gli altri elenchi lo danno come non disponibile. **Come fare:** Si può solo scrivere all’autorità di Asmara oppure usare le raccolte commerciali, come Jeppesen, a pagamento.
+- 🔴 **Etiopia.** L’AIP si compra: 100 dollari, più 30 dollari l’anno per gli emendamenti. **Come fare:** Condizioni e modalità di pagamento sono in fondo alla pagina. Per chiarimenti scrivi a caa.airnav@ethionet.et.
 - 🔴 **Gambia.** L’AIP è in abbonamento e il portale eAIP al controllo non rispondeva. **Come fare:** Chiedi condizioni e prezzo all’autorità (GCAA) dal suo sito.
+- 🔴 **Kenya.** L’AIP si compra: 255 dollari dall’estero, più 75 dollari l’anno per gli aggiornamenti. **Come fare:** L’acquisto passa dal portale. Per informazioni scrivi ad ais@kcaa.or.ke.
 - 🔴 **Libia.** Il Paese esce da anni di guerra civile ed è ancora diviso. Il link AIS ufficiale oggi porta alla home dell’autorità, dove dell’AIP non c’è traccia. **Come fare:** Scrivi all’autorità (LYCAA) dal sito. In alternativa restano le raccolte commerciali, come Jeppesen, a pagamento.
 - 🔴 **Nigeria.** L’AIP si compra: la pagina ufficiale del servizio AIS è quella per acquistare i prodotti. **Come fare:** Per condizioni e prezzo parti dalla pagina di NAMA.
+- 🔴 **Seychelles.** L’AIP completo in PDF costa 75 dollari, più 25 dollari l’anno per gli emendamenti. **Come fare:** Si chiede via email ad ais@saa.sc.
 - 🔴 **Tanzania.** L’AIP è venduto dall’autorità e non risulta una versione gratuita online. **Come fare:** Per condizioni e prezzo parti dalla pagina della TCAA.
 - 🔴 **Uganda.** L’autorità lo fornisce su carta, CD o eAIP con una quota annuale. Libero c’è solo il riepilogo dei NOTAM. **Come fare:** Per prezzi e abbonamento scrivi ad ais@caa.co.ug.
 - 🟠 **Angola, Eswatini, Lesotho.** Gli elenchi internazionali portano solo alla home dell’autorità. Cerca la sezione AIS o AIP; se manca, chiedi il PDF via email.
-- 🟠 **Botswana.** Secondo gli elenchi la pagina AIM riporta solo i contatti: scrivi a quel servizio chiedendo il PDF dell’AIP.
-- 🟠 **Burundi.** C’è una pagina AIM sul sito dell’autorità, ma gli elenchi non indicano un eAIP. Guarda lì e, se non c’è il documento, chiedilo ai contatti in fondo.
-- 🟠 **Capo Verde.** Nel menu della pagina AIS c’è la voce «eAIP»: provala. Un elenco segnala che è in abbonamento, quindi una parte potrebbe essere riservata.
+- 🟠 **Burundi.** La pagina AIM si apre, ma l’AIP non c’è: trovi circolari e il modulo per abbonarsi, fermi al 2023. Per l’AIP e le condizioni scrivi ad aacb@aacb.gov.bi.
 - 🟠 **Egitto.** Sul sito di NANSC sono liberi solo gli ultimi emendamenti in PDF (l’AIRAC 01/27 vale dal 21 gennaio 2027). Il volume completo non c’è: va chiesto a NANSC.
-- 🟠 **Etiopia.** Il link porta alla direzione AIM dell’autorità, senza un eAIP segnalato dagli elenchi. Se nella pagina non trovi il documento, chiedilo ai contatti della direzione.
 - 🟠 **Ghana.** Online ci sono i NOTAM e i contatti, non l’AIP. Scrivi al servizio AIS dalla pagina dei contatti chiedendo come averlo.
 - 🟠 **Gibuti.** L’AIP sta dietro un accesso con password, senza un’iscrizione chiara, e al controllo il portale non rispondeva. L’account va chiesto all’aviazione civile di Gibuti.
-- 🟠 **Kenya.** Premi «Sign up / Register» sul portale e prova a creare un account. Un elenco lo segnala a pagamento, quindi potrebbero chiederti una quota: per conferma scrivi ad ais@kcaa.or.ke.
 - 🟠 **Malawi.** Gli elenchi internazionali riportano solo i contatti: scrivi da quella pagina chiedendo il PDF dell’AIP.
-- 🟠 **Mozambico.** Sul sito dell’autorità c’è una sezione AIS, ma gli elenchi non indicano un AIP completo. Guarda lì e, se manca, chiedilo via email.
+- 🟠 **Mozambico.** Il sito è stato rifatto e la sezione AIS non c’è più. L’AIP lo cura il gestore Aeroportos de Moçambique: chiedi come averlo scrivendo a geral@iacm.gov.mz.
 - 🟠 **RD Congo.** Gli elenchi internazionali portano solo alla home dell’autorità. L’AIP va chiesto al servizio di navigazione aerea RVA o all’aviazione civile (AAC).
 - 🟠 **São Tomé e Príncipe.** Gli elenchi internazionali portano solo alla home del gestore. Cerca la sezione AIS; se manca, chiedi il PDF via email.
-- 🟠 **Seychelles.** L’AIS è sul sito dell’autorità ma manca un link diretto all’AIP: cercalo nella sezione dedicata all’informazione aeronautica.
 - 🟠 **Sudan.** L’eAIP esiste, ma il sito fa una verifica del browser e al controllo si è fermato lì. Apri il link e aspetta qualche secondo. Il Paese è in guerra dall’aprile 2023: controlla la data di validità prima di fidarti dei dati.
-- 🟠 **Zambia.** C’è una pagina del servizio AIS, ma gli elenchi non segnalano un eAIP. Se non trovi il documento, chiedilo ai contatti in pagina.
+- 🔵 **Zambia.** Apri la pagina delle pubblicazioni e crea un account con «Sign Up»: il sito dice che l’AIP si può scaricare. A pagamento è la copia spedita agli abbonati. L’iscrizione non è stata provata; se non basta, scrivi ad ais.lusaka@zacl.aero. L’ultimo emendamento annunciato sul sito vale dal 15 giugno 2023.
 - 🟢 **Benin, Burkina Faso, Camerun, Ciad, Comore, Congo, Costa d'Avorio, Gabon, Guinea Equatoriale, Guinea-Bissau, Madagascar, Mali, Mauritania, Niger, Rep. Centrafricana, Senegal, Togo.** ASECNA pubblica un unico AIP per 17 Stati, aggiornato al 24 dicembre 2026. Le schede degli aeroporti sono nella parte AD 2, divise per Paese.
+- 🟢 **Capo Verde.** L’eAIP si apre senza account. L’ultimo emendamento caricato è dell’aprile 2024: per le modifiche successive guarda i supplementi e i NOTAM.
 - 🟢 **Guinea, Liberia, Sierra Leone.** Guinea, Liberia e Sierra Leone hanno un AIP unico.
 - 🟢 **Mayotte, Riunione.** È un dipartimento francese: sul sito SIA scegli l’AIP RUN.
 - 🟢 **Ruanda.** Sul sito ASECNA apri la scheda «AIP RWANDA» in alto.
