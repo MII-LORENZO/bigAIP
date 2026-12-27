@@ -1,4 +1,4 @@
-// Scrive docs/paesi.md: l'elenco completo dei Paesi con link e note, da leggere anche senza la mappa.
+// Scrive docs/paesi.md: l'elenco completo dei Paesi con link e note, da leggere anche senza il mappamondo.
 //   npm run elenco
 import fs from 'node:fs';
 import { aree, meta } from './dati.mjs';
@@ -22,7 +22,7 @@ const testo = (s) => {
 const righe = [
   '# Tutti i Paesi',
   '',
-  `I ${schede.length} Paesi e territori della mappa, con chi pubblica l’AIP, i link ufficiali e le note. Dati del ${meta.dati_del}.`,
+  `I ${schede.length} Paesi e territori del mappamondo, con chi pubblica l’AIP, i link ufficiali e le note. Dati del ${meta.dati_del}.`,
   '',
   '| | Significato | Quanti |',
   '|---|---|---:|',

@@ -71,7 +71,7 @@ riusare i dati altrove: <https://mii-lorenzo.github.io/bigAIP/aip.json>.
 
 ```json
 {
-  "versione": "0.1",
+  "versione": "0.2",
   "dati_del": "27 dicembre 2026",
   "paesi": [
     {
@@ -96,4 +96,4 @@ Per gli Stati presenti in EAD Basic, `genera.mjs` aggiunge da solo quel link com
 ## Aggiornare l'elenco dei Paesi
 
 [docs/paesi.md](paesi.md) si crea dai dati con `npm run elenco`: dopo una modifica va rifatto, altrimenti resta alla
-versione precedente. La mappa invece è sempre aggiornata.
+versione precedente. Il mappamondo invece è sempre aggiornato.

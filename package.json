@@ -1,8 +1,8 @@
 {
   "name": "bigaip",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Mappa interattiva degli AIP di tutto il mondo",
+  "description": "Mappamondo interattivo degli AIP di tutto il mondo",
   "homepage": "https://mii-lorenzo.github.io/bigAIP/",
   "repository": "github:MII-LORENZO/bigAIP",
   "type": "module",
@@ -18,11 +18,11 @@
   },
   "dependencies": {
     "@fontsource/b612": "6.0.0",
-    "esbuild": "0.28.2",
-    "topojson-client": "3.1.0"
+    "esbuild": "0.28.2"
   },
   "devDependencies": {
     "mapshaper": "0.6.121",
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "topojson-client": "3.1.0"
   }
 }

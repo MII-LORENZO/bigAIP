@@ -38,9 +38,8 @@ GRIGIO = {
     'SGS',  # Georgia del Sud e Sandwich Australi
     'HMD',  # isole Heard e McDonald
     'PCN',  # Pitcairn
+    'ATA',  # Antartide
 }
-
-ESCLUSI = {'ATA'}  # l'Antartide non si disegna
 
 
 def poligoni(forma):
@@ -81,8 +80,6 @@ terre = json.load(open('lavoro/ne_10m_land.geojson'))
 paesi, grigi = {}, []
 for f in stati['features']:
     sigla = f['properties']['ADM0_A3_IT']
-    if sigla in ESCLUSI:
-        continue
     parti = poligoni(shape(f['geometry']))
     if sigla in GRIGIO:
         grigi += parti

@@ -28,6 +28,16 @@ modifica, comprese le sue e quelle degli strumenti che usa:
    approvare le proprie richieste, ma le lascia unire al proprietario.
 5. Premi *Create*.
 
+## Pubblicare una release
+
+Il sito si aggiorna già con l'approvazione. La release serve a fissare la versione, con il suo numero e le novità.
+
+1. Apri *Releases* → *Draft a new release*.
+2. Premi *Choose a tag*, scrivi il numero, per esempio `v0.2`, e premi *Create new tag: v0.2 on publish*. Se salti
+   questo passaggio, GitHub risponde che il tag non può essere vuoto.
+3. Metti un titolo, per esempio `bigAIP 0.2`, e copia nella descrizione la voce di [CHANGELOG.md](../CHANGELOG.md).
+4. Premi *Publish release*.
+
 ## Accendere GitHub Pages
 
 Si fa una volta sola.
